@@ -1,0 +1,5 @@
+{
+  "key.pingsimulator.toggle": "Toggle latency simulation",
+  "key.pingsimulator.menu": "Open PingSimulator menu",
+  "category.pingsimulator": "PingSimulator"
+}
