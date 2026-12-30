@@ -46,7 +46,7 @@ public class PingSimulatorClient implements ClientModInitializer {
         });
 
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
-            var channel = handler.getConnection().getChannel();
+            var channel = ((ClientConnectionAccessor) (Object) handler.getConnection()).pingsimulator$getChannel();
             channel.eventLoop().execute(() -> {
                 if (channel.pipeline().get("pingsimulator_latency") != null) {
                     channel.pipeline().remove("pingsimulator_latency");
