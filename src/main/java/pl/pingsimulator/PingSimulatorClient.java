@@ -18,7 +18,7 @@ public class PingSimulatorClient implements ClientModInitializer {
         toggleKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.pingsimulator.toggle",
                 InputUtil.Type.KEYSYM,
-                GLFW.GLFW_KEY_P,
+                GLFW.GLFW_KEY_B,
                 "category.pingsimulator"
         ));
 
