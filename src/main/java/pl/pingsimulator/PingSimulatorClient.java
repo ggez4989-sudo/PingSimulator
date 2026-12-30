@@ -6,7 +6,9 @@ import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.text.Text;
+import net.minecraft.network.ClientConnection;
 import net.minecraft.client.util.InputUtil;
+import io.netty.channel.Channel;
 import org.lwjgl.glfw.GLFW;
 
 public class PingSimulatorClient implements ClientModInitializer {
@@ -30,7 +32,7 @@ public class PingSimulatorClient implements ClientModInitializer {
         ));
 
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
-            var channel = handler.getConnection().getChannel();
+            var channel = ((ClientConnectionAccessor) (Object) handler.getConnection()).pingsimulator$getChannel();
             channel.eventLoop().execute(() -> {
                 if (channel.pipeline().get("pingsimulator_latency") == null
                         && channel.pipeline().get("encoder") != null) {
