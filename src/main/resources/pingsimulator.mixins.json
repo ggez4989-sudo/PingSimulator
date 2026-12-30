@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "pl.pingsimulator",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ClientConnectionAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
