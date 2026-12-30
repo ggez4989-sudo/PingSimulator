@@ -4,15 +4,12 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
-import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
 import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
 
 public class PingSimulatorClient implements ClientModInitializer {
-    public static final String MOD_ID = "pingsimulator";
     private static KeyBinding toggleKey;
     private static KeyBinding menuKey;
 
@@ -60,11 +57,13 @@ public class PingSimulatorClient implements ClientModInitializer {
             while (toggleKey.wasPressed()) {
                 boolean enabled = !LatencyHandler.isEnabled();
                 LatencyHandler.setEnabled(enabled);
-                client.player.sendMessage(Text.literal(
-                        enabled
-                                ? "§a[PingSimulator] Włączony: " + LatencyHandler.getTargetPing() + " ms"
-                                : "§c[PingSimulator] Wyłączony"
-                ), true);
+                if (client.player != null) {
+                    client.player.sendMessage(Text.literal(
+                            enabled
+                                    ? "§a[PingSimulator] Włączony: " + LatencyHandler.getTargetPing() + " ms"
+                                    : "§c[PingSimulator] Wyłączony"
+                    ), true);
+                }
             }
 
             while (menuKey.wasPressed()) {
